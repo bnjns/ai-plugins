@@ -1,0 +1,13 @@
+---
+description: Mandatory writing conventions for anything another person will read
+alwaysApply: true
+---
+
+# Writing conventions: read the skill first
+
+When writing, editing, or reviewing anything another person will read (docs, READMEs, UI and product copy, PR descriptions, commit messages, code comments, emails, chat messages, texts):
+
+1. **READ** the `writing-conventions` skill (`skills/writing-conventions/SKILL.md` in the Writing Conventions plugin) if you have not already read it in this conversation.
+2. **Follow it exactly**: plain, specific statements; no inflated significance, AI vocabulary clusters, negative parallelisms, chatbot phrasing, hedging disclaimers or formatting tics.
+
+Skipping step 1 is a failure. Check the finished text against the skill before saving or sending it.

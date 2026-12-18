@@ -1,0 +1,17 @@
+{
+  "name": "writing-conventions",
+  "displayName": "Writing Conventions",
+  "version": "1.0.0",
+  "description": "Keep prose written for people free of AI-writing tells, enforced via rules (Cursor) and hooks (Claude).",
+  "author": {
+    "name": "Ben Jones",
+    "email": "ben@bnjns.uk"
+  },
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "copy",
+    "conventions"
+  ],
+  "hooks": "./hooks/hooks.json"
+}

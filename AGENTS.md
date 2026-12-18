@@ -81,7 +81,7 @@ node scripts/validate.mjs
 
 CI runs the same checks (`--check` modes). PRs that skip the sync step will fail validation.
 
-## Hooks (coding-conventions, create-pull-request, dual-platform-agents)
+## Hooks (coding-conventions, create-pull-request, dual-platform-agents, writing-conventions)
 
 Claude PreToolUse guards live in each plugin's `hooks/hooks.json`. They only register when the Claude manifest points at the file:
 
@@ -108,6 +108,7 @@ Run every suite after touching any guard or `lib.sh`:
 bash plugins/coding-conventions/hooks/test-hooks.sh
 bash plugins/create-pull-request/hooks/test-hooks.sh
 bash plugins/dual-platform-agents/hooks/test-hooks.sh
+bash plugins/writing-conventions/hooks/test-hooks.sh
 ```
 
 ## Adding a new plugin

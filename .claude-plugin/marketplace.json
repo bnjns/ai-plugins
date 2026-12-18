@@ -45,6 +45,12 @@
       "source": "./plugins/address-greptile-reviews",
       "description": "Triage, verify and resolve Greptile PR review feedback — scores, inline comments, thrashing and evidence-backed pushback.",
       "version": "1.0.0"
+    },
+    {
+      "name": "writing-conventions",
+      "source": "./plugins/writing-conventions",
+      "description": "Keep prose written for people free of AI-writing tells, enforced via rules (Cursor) and hooks (Claude).",
+      "version": "1.0.0"
     }
   ]
 }

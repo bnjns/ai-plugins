@@ -9,7 +9,7 @@ license: MIT
 
 # Plugin packaging (this repo only)
 
-Applies when working in **bnjns/ai-plugins**. Not for application repos.
+Applies only in this marketplace repo. Not for application repos.
 
 ## MUST: Plugins are enablement units
 

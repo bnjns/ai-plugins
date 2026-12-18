@@ -598,6 +598,7 @@ async function validateSharedHookLib() {
   const copies = [
     path.join(repoRoot, "plugins", "create-pull-request", "hooks", "lib.sh"),
     path.join(repoRoot, "plugins", "dual-platform-agents", "hooks", "lib.sh"),
+    path.join(repoRoot, "plugins", "writing-conventions", "hooks", "lib.sh"),
   ];
 
   if (!(await pathExists(canonical))) {
@@ -640,7 +641,7 @@ async function main() {
     platformLabel: "Claude",
     validateClaudeManifests: true,
     validateClaudeSymlinks: true,
-    hooksRequiredByName: new Set(["coding-conventions", "create-pull-request", "dual-platform-agents"]),
+    hooksRequiredByName: new Set(["coding-conventions", "create-pull-request", "dual-platform-agents", "writing-conventions"]),
   });
 
   summarizeAndExit();
