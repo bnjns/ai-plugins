@@ -16,6 +16,7 @@ Changes ship through this Git repo — push, and clients sync (Claude: marketpla
 | **Create Pull Request** | `create-pull-request` | Cursor rule; Claude hook blocks `gh pr create\|edit\|ready` until loaded | gh CLI auth |
 | **Code Reviewer** | `code-reviewer` | — | None |
 | **Address Greptile Reviews** | `address-greptile-reviews` | — | gh CLI auth |
+| **Writing Conventions** | `writing-conventions` | Cursor rule; Claude hook blocks `.md`/`.mdx`/`.markdown`/`.rst`/`.adoc`/`.txt` edits until loaded | None |
 
 Plugins = distribution/enablement units. Skills, rules, and hooks = capabilities inside a plugin. Each independent capability gets its own plugin; skills share one only when they depend on each other (see `.agents/skills/plugin-packaging/SKILL.md` and [AGENTS.md](AGENTS.md)).
 
@@ -79,6 +80,7 @@ node scripts/validate.mjs
 bash plugins/coding-conventions/hooks/test-hooks.sh
 bash plugins/create-pull-request/hooks/test-hooks.sh
 bash plugins/dual-platform-agents/hooks/test-hooks.sh
+bash plugins/writing-conventions/hooks/test-hooks.sh
 ```
 
 See [AGENTS.md](AGENTS.md) for Cursor vs Claude manifest rules (do not copy `skills`/`rules` into Claude manifests).
@@ -92,6 +94,7 @@ See [AGENTS.md](AGENTS.md) for Cursor vs Claude manifest rules (do not copy `ski
 - **coding-conventions** — `alwaysApply: true` for generic conventions; path-scoped rule on `**/*.{ts,tsx}` for TypeScript.
 - **dual-platform-agents** — path-scoped on `AGENTS.md`, `CLAUDE.md`, `.agents/**`, and the `.claude/` wiring dirs (`skills`, `agents`, `commands`, `hooks`, `rules`); read the skill before editing repo-level agent files in any application repo.
 - **create-pull-request** — `alwaysApply: true`; read the skill before `gh pr create|edit|ready` (not read-only commands like `gh pr view`).
+- **writing-conventions** — `alwaysApply: true`; read the skill before writing anything another person will read (docs, UI copy, PR and commit text, code comments, messages).
 - **git-commit**, **code-reviewer**, **address-greptile-reviews** — skill only (no rule/hook gate).
 
 **Claude hooks:** no `.mdc` rules in Claude — each enforcing plugin ships `hooks/hooks.json`:
@@ -100,6 +103,7 @@ See [AGENTS.md](AGENTS.md) for Cursor vs Claude manifest rules (do not copy `ski
 - **coding-conventions** — **Write|Edit|MultiEdit|NotebookEdit**: blocks edits to project files until `coding-conventions` is read (and `typescript-conventions` for `.ts`/`.tsx`/`.mts`/`.cts`).
 - **dual-platform-agents** — **Write|Edit|MultiEdit|NotebookEdit**: blocks repo agent-file edits until `dual-platform-agents` is read.
 - **create-pull-request** — **Shell|Bash**: blocks `gh pr create|edit|ready` until `create-pull-request` is read.
+- **writing-conventions** — **Write|Edit|MultiEdit|NotebookEdit**: blocks edits to project `.md`, `.mdx`, `.markdown`, `.rst`, `.adoc` and `.txt` files until `writing-conventions` is read. Exempt: agent files written for agents, not people (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, anything under `skills/`, `plugins/<name>/agents/`, `plugins/<name>/commands/`, `.agents/`, `.cursor/` or the `.claude/` wiring dirs), and non-prose files (`requirements*.txt`, `.txt` files in `requirements/`, `constraints*.txt`, `CMakeLists.txt`, `robots.txt`, anything under `fixtures/`, `__fixtures__/`, `testdata/` or `__snapshots__/`).
 - **SessionEnd**: clears the plugin's skill acks. Acks also expire — 12h when the payload carries a session identity, 15m when it does not (that fallback key is derived from `cwd` and cannot separate two conversations in the same project), so a crashed session cannot leave one behind.
 
 Write gates apply only inside the session's `cwd`, and never to agent-owned state — `~/.claude`, `$TMPDIR`, `/tmp`, or any `.claude/` path that is not `skills`, `agents`, `commands`, `hooks` or `rules` (so plan, memory and session-scratch files are untouched).

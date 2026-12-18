@@ -50,3 +50,4 @@ jobs:
           bash plugins/coding-conventions/hooks/test-hooks.sh
           bash plugins/create-pull-request/hooks/test-hooks.sh
           bash plugins/dual-platform-agents/hooks/test-hooks.sh
+          bash plugins/writing-conventions/hooks/test-hooks.sh
